@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eeeee7">
+  <meta name="description" content="CREASE — Pleat, Torsion, Relief.">
+  <title>CREASE — 접힌 면</title>
+  <link rel="stylesheet" href="exhibition.css">
+  <script defer src="study.js"></script>
+  <script defer src="exhibition.js"></script>
+</head>
+<body>
+  <header class="mast">
+    <a href="#pleat" class="imprint" aria-label="접힌 면 전시 처음으로"><i class="imprint-mark" aria-hidden="true"><b></b><b></b><b></b><b></b></i><strong>접힌 면</strong></a>
+    <nav aria-label="전시 안내"><a href="reference.html">레퍼런스 <span aria-hidden="true">↗</span></a></nav>
+  </header>
+  <main>
+    <section id="pleat" class="hero" aria-labelledby="wordmark">
+      <h1 id="wordmark"><span>CREASE</span><canvas id="letters" aria-hidden="true"></canvas></h1>
+      <figure class="hero-art">
+        <img id="paper-poster" src="media/pleat-poster.webp" width="1440" height="960" alt="여러 겹의 코발트색 종이 주름이 허리에서 비틀리며 양쪽으로 펼쳐진 조각">
+        <canvas id="paper" aria-hidden="true"></canvas>
+      </figure>
+      <div class="hero-caption">
+        <h2 lang="en">Pleat<span>.</span></h2>
+      </div>
+      <figure class="profile">
+        <canvas id="profile-drawing" width="260" height="88" role="img" aria-label="종이의 단면"></canvas>
+      </figure>
+      <div class="hero-foot"><span class="material"><b></b>Ultramarine</span><a href="#torsion">다음 <span aria-hidden="true">↓</span></a></div>
+    </section>
+    <section class="torsion plate" id="torsion" aria-labelledby="torsion-title">
+      <figure class="red-print">
+        <img src="media/torsion.webp" width="1344" height="968" alt="짙은 붉은 배경 위에서 주홍색 주름이 뒤틀리며 휘어진 종이 조각">
+      </figure>
+      <div class="red-margin">
+        <h2 id="torsion-title" lang="en"><span>Torsion</span><i>.</i></h2>
+        <div class="red-diagram" aria-label="비틀린 단면의 선 드로잉"><canvas id="torsion-lines" width="450" height="155" aria-hidden="true"></canvas></div>
+        <div class="material"><b></b>Vermilion</div>
+      </div>
+    </section>
+    <section class="relief plate" id="relief" aria-labelledby="relief-title">
+      <div class="relief-top"><span class="material"><b></b>Chalk</span></div>
+      <figure class="ivory-print"><img src="media/relief.webp" width="1344" height="968" alt="어두운 바닥 위에 아이보리색 종이의 예리한 능선과 깊은 접힘이 드러나는 부조"></figure>
+      <div class="relief-margin"><h2 id="relief-title" lang="en">Relief<span>.</span></h2></div>
+    </section>
+  </main>
+  <footer class="colophon">
+    <strong lang="en">CREASE</strong>
+    <a href="reference.html">레퍼런스 <span aria-hidden="true">↗</span></a>
+  </footer>
+</body>
+</html>

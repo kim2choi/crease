@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#edece4">
+  <title>References — CREASE</title>
+  <style>
+    :root{--paper:#edece4;--ink:#191a17;--muted:#51534c;--rule:#b7b7aa;--blue:#243af1;--orange:#f25232;--gutter:clamp(36px,4.4vw,86px);color:var(--ink);background:var(--paper);font-family:"Helvetica Neue","Geist",Arial,"Apple SD Gothic Neo",sans-serif;-webkit-font-smoothing:antialiased}
+    *,*::before,*::after{box-sizing:border-box}
+    body{margin:0;min-width:900px}
+    a{color:inherit;text-decoration:none}
+    a:focus-visible{outline:3px solid var(--blue);outline-offset:5px}
+    .mast{height:64px;margin:0 var(--gutter);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--ink)}
+    .brand{font-weight:800;letter-spacing:-.075em;font-size:26px;line-height:1}
+    .mast-right{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:650}
+    .arrow{font-size:21px;transition:transform .18s}
+    .mast-right:hover .arrow{transform:translateX(-4px)}
+    main{max-width:2060px;margin:auto;padding:0 var(--gutter) 40px}
+    h1{margin:clamp(28px,5vh,60px) 0 clamp(26px,4.3vh,48px);font-size:clamp(79px,8.6vw,174px);font-weight:650;letter-spacing:-.07em;line-height:.86}
+    .board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(15px,1.5vw,30px)}
+    .card,figure{margin:0;min-width:0}
+    .plate{display:block;width:100%;height:auto;aspect-ratio:420 / 290}
+    figcaption{padding:18px 0 4px}
+    h2{margin:0;font-size:clamp(23px,2.15vw,42px);font-weight:610;letter-spacing:-.06em;line-height:1.1}
+    .source{display:flex;align-items:center;gap:6px;width:fit-content;padding:6px 0;color:var(--muted);font-size:clamp(12px,.92vw,16px)}
+    .source:hover{color:var(--blue)}
+    .source b{font-size:14px;font-weight:400}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+  </style>
+</head>
+<body>
+  <header class="mast">
+    <a href="./index.html" class="brand" aria-label="CREASE 전시">CREASE</a>
+    <a href="./index.html" class="mast-right"><span class="arrow" aria-hidden="true">←</span>전시</a>
+  </header>
+  <main>
+    <h1 lang="en">References</h1>
+    <div class="board">
+      <article class="card">
+        <figure>
+          <canvas class="plate" width="840" height="580" id="section" role="img" aria-label="요제프 알베르스의 종이 과제에서 착안해 그린 지그재그 단면과 종이 주름의 사시도"></canvas>
+          <figcaption><h2 lang="en">Paper Exercises</h2></figcaption>
+        </figure>
+        <a class="source" href="https://www.getty.edu/research/exhibitions_events/exhibitions/bauhaus/new_artist/matter_materials/interactive/" target="_blank" rel="noopener noreferrer" aria-label="요제프 알베르스, Getty 소장 자료 보기"><span>Josef Albers · Getty</span><b aria-hidden="true">↗</b></a>
+      </article>
+      <article class="card">
+        <figure>
+          <canvas class="plate" width="840" height="580" id="volume" role="img" aria-label="132 5. ISSEY MIYAKE의 전시에서 착안해 그린 세 가지 형태. 가운데 삼각망이 납작한 면에서 빈 입체로 일어선다."></canvas>
+          <figcaption><h2 lang="en">Changes in Form</h2></figcaption>
+        </figure>
+        <a class="source" href="https://us.isseymiyake.com/blogs/sembacreationspace/18906" target="_blank" rel="noopener noreferrer" aria-label="132 5. ISSEY MIYAKE의 Three-Dimensional and Flat: Changes in Form 전시 자료 보기"><span>132 5. ISSEY MIYAKE · SEMBA</span><b aria-hidden="true">↗</b></a>
+      </article>
+      <article class="card">
+        <figure>
+          <canvas class="plate" width="840" height="580" id="contrast" role="img" aria-label="아르민 호프만의 포스터에서 착안한 습작. 흑색 바탕에 흰 글자 still의 윤곽을 주홍색 종이의 잔상이 가로지른다."></canvas>
+          <figcaption><h2 lang="en">Giselle, 1959</h2></figcaption>
+        </figure>
+        <a class="source" href="https://www.sfmoma.org/artwork/2014.669/" target="_blank" rel="noopener noreferrer" aria-label="SFMOMA 소장 아르민 호프만의 Giselle 포스터 정보 보기"><span>Armin Hofmann · SFMOMA</span><b aria-hidden="true">↗</b></a>
+      </article>
+    </div>
+  </main>
+  <script>
+    // Canvas 2D, Safari 26 / Chromium 158; verified 2026-11-27 against MDN CanvasRenderingContext2D.setTransform.
+    (() => {
+      const W=420, H=290;
+      const ink='#191a17', blue='#243af1', paper='#edece4';
+      function context(id,background) {
+        const canvas=document.getElementById(id), c=canvas.getContext('2d');
+        c.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);
+        c.fillStyle=background;c.fillRect(0,0,W,H);return c;
+      }
+      function path(c,points) {c.beginPath();c.moveTo(...points[0]);for(const point of points.slice(1))c.lineTo(...point);}
+      function line(c,points,color,width=1){path(c,points);c.strokeStyle=color;c.lineWidth=width;c.stroke();}
+      function face(c,points,color,edge){path(c,points);c.closePath();c.fillStyle=color;c.fill();if(edge){c.strokeStyle=edge;c.lineWidth=.65;c.stroke();}}
+      function paperSection(){
+        const c=context('section','#d9d8cb');
+        c.fillStyle='#c2c1b5';for(let x=9;x<W;x+=13)for(let y=10;y<H;y+=13)c.fillRect(x,y,.9,.9);
+        const front=[],back=[];const folds=14;
+        for(let i=0;i<=folds;i++){const x=32+i*18.2,y=158+i*2.4-(i%2)*36;front.push([x,y]);back.push([x+91,y-69]);}
+        const footprint=[front[0],front[folds],back[folds],back[0]];
+        c.save();c.translate(5,8);c.shadowBlur=12;c.shadowColor='#44463770';face(c,footprint,'#a8a89b');c.restore();
+        for(let i=0;i<folds;i++){
+          const shade=c.createLinearGradient(front[i][0],front[i][1],back[i+1][0],back[i+1][1]);
+          shade.addColorStop(0,i%2?'#aaa99b':'#eeeede');shade.addColorStop(1,i%2?'#c4c2af':'#fffbed');
+          face(c,[front[i],front[i+1],back[i+1],back[i]],shade,'#868779');
+        }
+        line(c,front,ink,1.1);line(c,[front[5],back[5]],blue,1.1);
+        line(c,[[22,229],[396,229]],'#98998c',.65);
+        const cut=front.map((_,i)=>[54+i*22,269-(i%2)*20]);
+        line(c,cut,blue,1.25);line(c,[[41,269],[378,269]],'#898a7d',.55);
+      }
+      function volume(){
+        const c=context('volume',blue);
+        c.strokeStyle='#e6e9ff28';c.lineWidth=.5;
+        for(let x=5;x<W;x+=12)for(let y=5;y<H;y+=12){c.beginPath();c.arc(x,y,.45,0,Math.PI*2);c.stroke();}
+        const count=6, colors=['#f6ead2','#bcbbea','#eaefee','#9c9ae5','#d4d5f2','#e7dccc'];
+        const backdrop=document.createElement('canvas');backdrop.width=c.canvas.width;backdrop.height=c.canvas.height;
+        backdrop.getContext('2d').drawImage(c.canvas,0,0);
+        function form(t,stage){
+          const x=75+134*stage,base=176;
+          const ring=(radius,angle,height)=>Array.from({length:count},(_,i)=>{const a=angle+i*Math.PI/3;return [Math.cos(a)*radius,Math.sin(a)*radius,height];});
+          const bottom=ring(53-10*t,.23,0),top=ring(24+7*t,.23+Math.PI/6,-t*91);
+          const project=p=>[x+p[0],base+p[1]*.48+p[2]];
+          c.fillStyle='#1625ab';c.beginPath();c.ellipse(x+6,base+10,52-10*t,15,0,0,Math.PI*2);c.fill();
+          const pieces=[];
+          for(let i=0;i<count;i++){
+            const j=(i+1)%count;
+            pieces.push({v:[bottom[i],bottom[j],top[j]],color:colors[(i+1)%6]},{v:[bottom[i],top[j],top[i]],color:colors[(i+3)%6]});
+          }
+          pieces.sort((a,b)=>a.v.reduce((v,p)=>v+p[1],0)-b.v.reduce((v,p)=>v+p[1],0));
+          pieces.forEach(p=>face(c,p.v.map(project),p.color,'#272f96'));
+          line(c,[...top,top[0]].map(project),'#fff8e8',1);
+        }
+        [0,.5,1].forEach(form);
+        const scale=c.canvas.width/W;
+        return t=>{
+          c.drawImage(backdrop,147*scale,64*scale,129*scale,151*scale,147,64,129,151);
+          form(t,1);
+        };
+      }
+      function animateLift(draw){
+        const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+        let frame=0, inView=false, before=null, time=0, drawnAt=-Infinity;
+        function paint(now){
+          if(before!==null)time+=Math.min(now-before,100);
+          before=now;
+          if(now-drawnAt>=40){draw(.5+.23*Math.sin(time*2*Math.PI/7600));drawnAt=now;}
+          frame=requestAnimationFrame(paint);
+        }
+        function sync(){
+          cancelAnimationFrame(frame);frame=0;before=null;
+          if(reduce.matches){draw(.5);return;}
+          if(inView&&!document.hidden)frame=requestAnimationFrame(paint);
+        }
+        const observer=new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;sync();});
+        observer.observe(document.getElementById('volume'));
+        reduce.addEventListener('change',sync);document.addEventListener('visibilitychange',sync);
+      }
+      function typeStudy(){
+        const c=context('contrast',ink);
+        c.font='bold 124px Helvetica Neue,Helvetica,Arial,sans-serif';c.fillStyle=paper;c.fillText('still',16,178);
+        // A flat strip turns through the picture plane; echoes fade as they trail its outer edge.
+        c.save();c.translate(-46,0);
+        for(let n=38;n>=0;n--){
+          const u=n/38, shift=78*u, alpha=.12+.8*(1-u)**2;
+          c.beginPath();c.moveTo(154+shift,274-6*u);c.bezierCurveTo(229+shift,227-12*u,263+shift,139+32*u,225+shift,85+47*u);
+          c.bezierCurveTo(209+shift,55+49*u,223+shift,42+26*u,257+shift,31+45*u);
+          c.strokeStyle='rgba(245,84,49,'+alpha+')';c.lineWidth=1.15;c.stroke();
+        }
+        c.beginPath();c.moveTo(166,267);c.bezierCurveTo(247,191,247,119,225,85);c.bezierCurveTo(210,55,224,42,257,31);
+        c.strokeStyle='#ffbca3';c.lineWidth=.65;c.stroke();c.restore();
+      }
+      paperSection();const middle=volume();typeStudy();animateLift(middle);
+    })();
+  </script>
+</body>
+</html>
